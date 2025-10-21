@@ -27,3 +27,16 @@ static char *getID(int i)
 
     return buffer;
 }
+
+//création liste adjacence
+tlist_adjacence* creerListeAdjacence(int taille) {
+    tlist_adjacence* graphe = (tlist_adjacence*) malloc(sizeof(tlist_adjacence));
+    graphe->taille = taille;
+    graphe->list_a = (t_list*) malloc(taille * sizeof(t_list));
+    // Initialiser chaque liste du tableau à vide
+    for (int i = 0; i < taille; i++) {
+        graphe->list_a[i].head = NULL;
+    }
+
+    return graphe;
+}
