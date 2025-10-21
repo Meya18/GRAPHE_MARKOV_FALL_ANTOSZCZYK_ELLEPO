@@ -1,0 +1,59 @@
+# =========================
+# CLion / JetBrains IDE
+# =========================
+.idea/
+cmake-build-*/
+*.iml
+
+# =========================
+# Compilations & exécutables
+# =========================
+# Objets et binaires
+*.o
+*.obj
+*.lo
+*.la
+*.a
+*.so
+*.dll
+*.dylib
+*.exe
+*.out
+
+# =========================
+# CMake
+# =========================
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+install_manifest.txt
+compile_commands.json
+
+# =========================
+# Logs & temporaires
+# =========================
+*.log
+*.tmp
+*.swp
+*.swo
+
+# =========================
+# OS spécifiques
+# =========================
+# macOS
+.DS_Store
+# Windows
+Thumbs.db
+ehthumbs.db
+# Linux
+*~
+
+# =========================
+# Tests / builds personnalisés
+# =========================
+build/
+out/
+bin/
+debug/
+release/
