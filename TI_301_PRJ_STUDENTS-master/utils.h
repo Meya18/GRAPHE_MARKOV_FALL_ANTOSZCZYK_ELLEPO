@@ -14,6 +14,6 @@ typedef struct s_list{
 typedef struct s_adjacente{
     t_list* lista;
     int taille;
-}list_adjacente;
+}tlist_adjacente;
 
 #endif
