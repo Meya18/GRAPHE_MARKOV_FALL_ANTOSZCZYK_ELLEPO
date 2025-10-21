@@ -53,7 +53,13 @@ void add_cell(t_list * list, int top, float prob) {
     return;
 }
 
-
+//afficher liste
+void display_list(t_list list) {
+    t_cell * cur = list.head;
+    while (cur != NULL) {
+        printf("%d , %f", cur->top , cur->prob);
+    }
+}
 
 //création liste adjacence
 tlist_adjacence* creerListeAdjacence(int taille) {
@@ -67,4 +73,22 @@ tlist_adjacence* creerListeAdjacence(int taille) {
 
     return graphe;
 }
+//afficher liste adjacence
+void displayListeAdjacence(tlist_adjacence* graphe) {
+    int i;
+    t_cell* cur;
+
+    for (i = 0; i < graphe->taille; i++) {
+        printf("Sommet %d :", i);
+        cur = graphe->list_a[i].head;
+
+        while (cur!= NULL) {
+            printf(" -> %d (%f)", cur->top, cur->prob);
+            cur = cur->next;
+        }
+
+        printf("\n");
+    }
+}
+
 

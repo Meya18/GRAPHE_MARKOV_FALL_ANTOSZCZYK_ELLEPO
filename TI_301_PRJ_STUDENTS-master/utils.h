@@ -19,6 +19,8 @@ typedef struct s_adjacente{
 t_cell * createCell(int top, float prob);
 t_list createEmpty();
 void add_cell(t_list * list, int top, float prob);
-
+void display_list(t_list list);
+tlist_adjacence* creerListeAdjacence(int taille);
+void displayListeAdjacence(tlist_adjacence* graphe);
 
 #endif
