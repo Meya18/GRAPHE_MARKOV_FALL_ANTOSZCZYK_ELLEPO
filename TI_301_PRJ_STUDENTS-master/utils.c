@@ -28,6 +28,33 @@ static char *getID(int i)
     return buffer;
 }
 
+//création de la cellule
+t_cell * createCell(int top, float prob) {
+    t_cell * new;
+    new = (t_cell*)malloc(sizeof(t_cell));
+    new->top = top;
+    new->prob = prob;
+    new->next = NULL;
+    return new;
+}
+
+// création d'une cellule vide
+t_list createEmpty() {
+    t_list list;
+    list.head = NULL;
+    return list;
+}
+
+// afficher une cellule à une liste
+void add_cell(t_list * list, int top, float prob) {
+    t_cell * new= createCell(top, prob);
+    new -> next = list -> head;
+    list -> head = new;
+    return;
+}
+
+
+
 //création liste adjacence
 tlist_adjacence* creerListeAdjacence(int taille) {
     tlist_adjacence* graphe = (tlist_adjacence*) malloc(sizeof(tlist_adjacence));
@@ -40,3 +67,4 @@ tlist_adjacence* creerListeAdjacence(int taille) {
 
     return graphe;
 }
+
