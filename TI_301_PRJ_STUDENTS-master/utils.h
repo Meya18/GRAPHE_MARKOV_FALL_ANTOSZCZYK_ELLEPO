@@ -22,5 +22,7 @@ void add_cell(t_list * list, int top, float prob);
 void display_list(t_list list);
 tlist_adjacence* creerListeAdjacence(int taille);
 void displayListeAdjacence(tlist_adjacence* graphe);
-
+tlist_adjacence* readGraph(const char *filename);
+void verifierGrapheMarkov(tlist_adjacence *graphe);
+void exportMermaid(tlist_adjacence *graphe, const char *filename);
 #endif
