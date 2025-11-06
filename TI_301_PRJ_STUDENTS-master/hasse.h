@@ -1,7 +1,45 @@
 #ifndef __HASSE_H__
 #define __HASSE_H__
+#include <utils.h>
+//PARTIE 2!!!!!!!!!!!!!
+
+typedef struct {
+    int id;          // identifiant réel du sommet
+    int index;       // numérotation dans Tarjan
+    int lowlink;     // numéro accessible le plus bas
+    int onStack;     // 1 si dans la pile, sinon 0
+} t_tarjan_vertex;
+
+typedef struct {
+    char name[10];
+    int *vertices;       // tableau d'identifiants de sommets
+    int nbre_som;           // combien de sommets dans la classe
+    int capacity;        // capacité actuelle du tableau
+} t_classe;
+
+typedef struct {
+    t_classe *classes; // tableau dynamique de classes
+    int count;         // nombre de classes
+    int capacity;      // capacité du tableau
+} t_partition;
+
+typedef struct {
+    int *data;
+    int top;
+    int capacity;
+} Stack;
 
 void removeTransitiveLinks(t_link_array *p_link_array);
+void initClasse(t_classe *c, const char *nom);
+void addInClasse(t_classe *c, int idSommet);
+void initPartition(t_partition *p);
+void addClasseToPartition(t_partition *p, t_classe c);
+t_tarjan_vertex* initTarjanVertices(tlist_adjacence *graphe);
+//pile pour tarjan
+Stack *initStack(int capacity);
+void push(Stack *s, int val);
+int pop(Stack *s);
+int isEmpty(Stack *s);
 
 /**
  * @brief Creates a link array from the given partition and graph.

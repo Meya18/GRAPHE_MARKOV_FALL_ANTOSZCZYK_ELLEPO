@@ -145,7 +145,7 @@ void verifierGrapheMarkov(tlist_adjacence *graphe) {
         printf("Le graphe n'est PAS un graphe de Markov.\n");
 }
 
-void exportMermaid(tlist_adjacence *graphe, const char *filename) {
+void exportMermaid(tlist_adjacence *graph, const char *filename) {
     FILE *file = fopen(filename, "wt");
     if (file == NULL) {
         perror("Erreur : impossible de créer le fichier Mermaid");
@@ -163,13 +163,13 @@ void exportMermaid(tlist_adjacence *graphe, const char *filename) {
     );
 
     // Sommets
-    for (int i = 0; i < graphe->taille; i++) {
+    for (int i = 0; i < graph->taille; i++) {
         fprintf(file, "%s((%d))\n", getID(i + 1), i + 1);
     }
 
     // Arêtes
-    for (int i = 0; i < graphe->taille; i++) {
-        t_cell *courant = graphe->list_a[i].head;
+    for (int i = 0; i < graph->taille; i++) {
+        t_cell *courant = graph->list_a[i].head;
         while (courant != NULL) {
             fprintf(file, "%s -->|%.2f| %s\n",
                     getID(i + 1),
