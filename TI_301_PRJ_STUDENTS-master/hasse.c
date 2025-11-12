@@ -230,3 +230,40 @@ int* sommetVersClasse(t_partition *partition, int n) {
     return tableau;
 }
 
+void creerLiensEntreClasses(tlist_adjacence *graphe, t_partition *partition, t_alink *liens) {
+    int n = graphe->taille;
+    int *tableauClasse = sommetVersClasse(partition, n);
+
+    liens->nb_link = 0; // initialiser le nombre de liens
+
+    for (int i = 0; i < n; i++) {
+        int Ci = tableauClasse[i];
+
+        t_cell *courant = graphe->list_a[i].head;
+        while (courant != NULL) {
+            int j = courant->top;
+            int Cj = tableauClasse[j];
+
+            if (Ci != Cj) {
+                // vérifier si le lien existe déjà
+                int existe = 0;
+                for (int k = 0; k < liens->nb_link; k++) {
+                    if (liens->link[k].start == Ci && liens->link[k].end == Cj) {
+                        existe = 1;
+                    }
+                }
+
+                // ajouter le lien si inexistant
+                if (!existe && liens->nb_link < 100) {
+                    liens->link[liens->nb_link].start = Ci;
+                    liens->link[liens->nb_link].end = Cj;
+                    liens->nb_link++;
+                }
+            }
+
+            courant = courant->next;
+        }
+    }
+
+    free(tableauClasse);
+}
