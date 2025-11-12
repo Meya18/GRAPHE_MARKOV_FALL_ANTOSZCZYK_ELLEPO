@@ -180,3 +180,34 @@ void parcours(
         addClasseToPartition(partition, c);
     }
 }
+//Initialisation d'une partition vide, des t_tarjan_vertex, une pile vide et des parcours
+t_partition tarjan(tlist_adjacence *graphe) {
+    int n = graphe->taille;
+
+    t_partition partition;
+    initPartition(&partition);
+
+    t_tarjan_vertex *vertices = malloc(n * sizeof(t_tarjan_vertex));
+    for (int i = 0; i < n; i++) {
+        vertices[i].id = i;
+        vertices[i].index = -1;
+        vertices[i].lowlink = -1;
+        vertices[i].onStack = 0;
+    }
+
+    Stack *stack = initStack(n);
+
+    int index_counter = 0;
+
+    for (int v = 0; v < n; v++) {
+        if (vertices[v].index == -1) {
+            parcours(v, vertices, graphe, stack, &partition, &index_counter);
+        }
+    }
+
+    free(stack->data);
+    free(stack);
+    free(vertices);
+
+    return partition;
+}

@@ -40,7 +40,16 @@ Stack *initStack(int capacity);
 void push(Stack *s, int val);
 int pop(Stack *s);
 int isEmpty(Stack *s);
-
+int min(int a, int b);
+void parcours(
+    int v,
+    t_tarjan_vertex *vertices,
+    tlist_adjacence *graphe,
+    Stack *stack,
+    t_partition *partition,
+    int *index_counter
+);
+t_partition tarjan(tlist_adjacence *graphe);
 /**
  * @brief Creates a link array from the given partition and graph.
  *
