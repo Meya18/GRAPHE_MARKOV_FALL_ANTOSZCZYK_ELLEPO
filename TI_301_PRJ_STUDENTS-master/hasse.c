@@ -122,3 +122,61 @@ int isEmpty(Stack *s)
 {
     return s->top == -1;
 }
+//PARCOURS!!!!
+int min(int a, int b) {
+    if (a < b)
+        return a;
+    else
+        return b;
+}
+void parcours(
+    int v,
+    t_tarjan_vertex *vertices,
+    tlist_adjacence *graphe,
+    Stack *stack,
+    t_partition *partition,
+    int *index_counter
+) {
+    //Initialiser le sommet
+    vertices[v].index = *index_counter;
+    vertices[v].lowlink = *index_counter;
+    (*index_counter)++;
+
+    push(stack, v);
+    vertices[v].onStack = 1;
+
+    // Parcourir tous les successeurs de v
+    t_cell *courant = graphe->list_a[v].head;
+    while (courant != NULL) {
+        int w = courant->top;  // successeur de v
+
+        if (vertices[w].index == -1) {
+            // w pas encore visité → appel récursif
+            parcours(w, vertices, graphe, stack, partition, index_counter);
+            vertices[v].lowlink = min(vertices[v].lowlink, vertices[w].lowlink);
+        }
+        else if (vertices[w].onStack) {
+            // w encore dans la pile → mise à jour lowlink
+            vertices[v].lowlink = min(vertices[v].lowlink, vertices[w].index);
+        }
+
+        courant = courant->next;  // passer au successeur suivant
+    }
+
+    // Si v est une racine de composante
+    if (vertices[v].lowlink == vertices[v].index) {
+        t_classe c;
+        char nom[10];
+        sprintf(nom, "C%d", partition->count + 1);
+        initClasse(&c, nom);
+
+        int w;
+        do {
+            w = pop(stack);
+            vertices[w].onStack = 0;
+            addInClasse(&c, w);
+        } while (w != v);
+
+        addClasseToPartition(partition, c);
+    }
+}
