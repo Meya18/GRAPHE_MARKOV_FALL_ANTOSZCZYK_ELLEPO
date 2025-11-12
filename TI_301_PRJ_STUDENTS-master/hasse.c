@@ -211,3 +211,22 @@ t_partition tarjan(tlist_adjacence *graphe) {
 
     return partition;
 }
+//recenser les liens//
+
+int* sommetVersClasse(t_partition *partition, int n) {
+    // créer un tableau pour chaque sommet
+    int *tableau = malloc(n * sizeof(int));
+    // initialiser à -1 (non attribué)
+    for (int i = 0; i < n; i++)
+        tableau[i] = -1;
+    // parcourir toutes les classes et remplir le tableau
+    for (int c = 0; c < partition->count; c++) {
+        t_classe classe = partition->classes[c];
+        for (int s = 0; s < classe.nbre_som; s++) {
+            int sommet = classe.vertices[s];
+            tableau[sommet] = c;  // sommet appartient à la classe c
+        }
+    }
+    return tableau;
+}
+

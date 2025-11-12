@@ -50,6 +50,17 @@ void parcours(
     int *index_counter
 );
 t_partition tarjan(tlist_adjacence *graphe);
+
+///recenser liens///
+typedef struct s_link {
+    int start;
+    int end;
+} t_link;
+
+typedef struct s_alink {
+    t_link link[100];
+    int nb_link;
+} t_alink;
 /**
  * @brief Creates a link array from the given partition and graph.
  *
