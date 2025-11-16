@@ -267,3 +267,58 @@ void creerLiensEntreClasses(tlist_adjacence *graphe, t_partition *partition, t_a
 
     free(tableauClasse);
 }
+
+void Caracteristiquesgraphe (t_partition *partition, t_alink *liens) {
+
+    int nb_classes = partition->count;
+    int nombre_absorbants = 0;
+    int c = 0;
+    while (c < nb_classes) {
+        t_classe *cl = &(partition->classes[c]);
+        // Déterminer si la classe a une sortie
+        int transitoire = 0;
+        int i = 0;
+        while (i < liens->nb_link) {
+        // Déterminer si une classe est transistoire
+            if (liens->link[i].start == c) {
+                transitoire = 1;   // une sortie trouvée
+            }
+            i++;
+        }
+        // Déterminer si une classe est persistante
+        if (transitoire == 1) {
+            printf("Classe %s : transitoire (", cl->name);
+        } else {
+            printf("Classe %s : persistante (", cl->name);
+        }
+        // Liste des sommets
+        int s = 0;
+        while (s < cl->nbre_som) {
+            printf("%d", cl->vertices[s] + 1);   // affichage 1-based
+            if (s < cl->nbre_som - 1) {
+                printf(", ");
+            }
+            s++;
+        }
+        printf(")\n");
+
+        // Détecter les états absorbants : état absorbant = classe persistante + taille 1
+        if ((transitoire == 0) && (cl->nbre_som == 1)) {
+            printf("  -> L'état %d est absorbant.\n", cl->vertices[0] + 1);
+            nombre_absorbants++;
+        }
+
+        c++;
+    }
+    // Déterminer si le graphe est irréductible
+    if (nb_classes == 1) {
+        printf("Le graphe est irreductible.\n");
+    } else {
+        printf("Le graphe n'est pas irreductible.\n");
+    }
+    if (nombre_absorbants == 0) {
+        printf("Aucun etat absorbant.\n");
+    } else {
+        printf("Nombre d'etats absorbants : %d\n", nombre_absorbants);
+    }
+}

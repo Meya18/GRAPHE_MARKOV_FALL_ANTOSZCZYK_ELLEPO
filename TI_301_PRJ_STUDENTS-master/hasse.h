@@ -61,6 +61,8 @@ typedef struct s_alink {
     t_link link[100];
     int nb_link;
 } t_alink;
+
+void Caracteristiquesgraphe (t_partition *partition, t_alink *liens);
 /**
  * @brief Creates a link array from the given partition and graph.
  *
