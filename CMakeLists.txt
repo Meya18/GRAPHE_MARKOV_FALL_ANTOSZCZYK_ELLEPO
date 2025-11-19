@@ -10,4 +10,14 @@ add_executable(TI_301_PRJ_STUDENTS_master
     TI_301_PRJ_STUDENTS-master/hasse.h
     TI_301_PRJ_STUDENTS-master/main.c
     TI_301_PRJ_STUDENTS-master/utils.c
-    TI_301_PRJ_STUDENTS-master/utils.h)
+    TI_301_PRJ_STUDENTS-master/utils.h
+        TI_301_PRJ_STUDENTS-master/hasse.h
+        TI_301_PRJ_STUDENTS-master/hasse.h
+        TI_301_PRJ_STUDENTS-master/hasse.h
+        TI_301_PRJ_STUDENTS-master/hasse.h
+        TI_301_PRJ_STUDENTS-master/hasse.h
+        TI_301_PRJ_STUDENTS-master/hasse.c
+        TI_301_PRJ_STUDENTS-master/hasse.h
+        ../../../../hasse.h
+        TI_301_PRJ_STUDENTS-master/hasse.h
+        TI_301_PRJ_STUDENTS-master/hasse.h)
