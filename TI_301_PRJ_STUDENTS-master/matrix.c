@@ -14,16 +14,9 @@ t_matrix createZeroMatrix(int rows, int cols) {
     m.rows = rows;
     m.cols = cols;
     m.data = (double**) malloc(rows * sizeof(double*));
-    if (!m.data) {
-        perror("malloc matrix rows");
-        exit(EXIT_FAILURE);
-    }
+
     for (int i = 0; i < rows; i++) {
         m.data[i] = (double*) calloc(cols, sizeof(double));
-        if (!m.data[i]) {
-            perror("calloc matrix row");
-            exit(EXIT_FAILURE);
-        }
     }
     return m;
 }
@@ -90,7 +83,7 @@ t_matrix matrixFromAdjacency(tlist_adjacence *graphe) {
         while (cur != NULL) {
             int j = cur->top; // on suppose déjà en 0-based
             if (j < 0 || j >= n) {
-                fprintf(stderr, "matrixFromAdjacency: index out of bound %d\n", j);
+                fprintf(stderr, "matrixFromAdjacency: ERROR", j);
                 exit(EXIT_FAILURE);
             }
             M.data[i][j] = cur->prob;
@@ -103,7 +96,7 @@ t_matrix matrixFromAdjacency(tlist_adjacence *graphe) {
 
 t_matrix subMatrix(t_matrix matrix, t_partition part, int compo_index) {
     if (compo_index < 0 || compo_index >= part.count) {
-        fprintf(stderr, "subMatrix: compo_index out of range\n");
+        fprintf(stderr, "subMatrix: ERROR\n");
         exit(EXIT_FAILURE);
     }
     t_classe *cl = &part.classes[compo_index];
@@ -142,7 +135,7 @@ void computeStationaryByIteration(const t_matrix subM, double *stationary_out, i
     int n = subM.rows;
     double *v_curr = (double*) malloc(n * sizeof(double));
     double *v_next = (double*) malloc(n * sizeof(double));
-    if (!v_curr || !v_next) { perror("malloc vectors"); exit(EXIT_FAILURE); }
+    if (!v_curr || !v_next) { exit(EXIT_FAILURE); }
 
     for (int i = 0; i < n; i++) v_curr[i] = 1.0 / n;
 
