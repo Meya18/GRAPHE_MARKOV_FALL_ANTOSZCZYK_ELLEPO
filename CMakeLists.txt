@@ -20,4 +20,5 @@ add_executable(TI_301_PRJ_STUDENTS_master
         TI_301_PRJ_STUDENTS-master/hasse.h
         ../../../../hasse.h
         TI_301_PRJ_STUDENTS-master/hasse.h
-        TI_301_PRJ_STUDENTS-master/hasse.h)
+        TI_301_PRJ_STUDENTS-master/hasse.h
+        TI_301_PRJ_STUDENTS-master/matrix.h)
