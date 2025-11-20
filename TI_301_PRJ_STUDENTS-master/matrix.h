@@ -5,6 +5,7 @@
 #include "utils.h"
 #include "hasse.h"
 
+// !!!! Partie 3 !!!!
 typedef struct {
     int rows;
     int cols;
