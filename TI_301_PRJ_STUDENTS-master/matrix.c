@@ -34,7 +34,7 @@ void freeMatrix(t_matrix *m) {
 void copyMatrix(t_matrix dest, const t_matrix src) {
     if (dest.rows != src.rows || dest.cols != src.cols) {
         fprintf(stderr, "copyMatrix: dimension mismatch\n");
-        exit(EXIT_FAILURE);
+        return;
     }
     for (int i = 0; i < src.rows; i++) {
         memcpy(dest.data[i], src.data[i], sizeof(double) * src.cols);
@@ -44,7 +44,7 @@ void copyMatrix(t_matrix dest, const t_matrix src) {
 double diffMatrices(const t_matrix a, const t_matrix b) {
     if (a.rows != b.rows || a.cols != b.cols) {
         fprintf(stderr, "diffMatrices: dimension mismatch\n");
-        exit(EXIT_FAILURE);
+        return -1;
     }
     double sum = 0.0;
     for (int i = 0; i < a.rows; i++) {
@@ -58,7 +58,7 @@ double diffMatrices(const t_matrix a, const t_matrix b) {
 void multiplyMatrices(const t_matrix A, const t_matrix B, t_matrix Out) {
     if (A.cols != B.rows || Out.rows != A.rows || Out.cols != B.cols) {
         fprintf(stderr, "multiplyMatrices: dimension mismatch\n");
-        exit(EXIT_FAILURE);
+        return;
     }
     for (int i = 0; i < Out.rows; i++) {
         for (int j = 0; j < Out.cols; j++) Out.data[i][j] = 0.0;
@@ -84,7 +84,7 @@ t_matrix matrixFromAdjacency(tlist_adjacence *graphe) {
             int j = cur->top; // on suppose déjà en 0-based
             if (j < 0 || j >= n) {
                 fprintf(stderr, "matrixFromAdjacency: ERROR", j);
-                exit(EXIT_FAILURE);
+                return createZeroMatrix(0, 0);
             }
             M.data[i][j] = cur->prob;
             cur = cur->next;
@@ -97,7 +97,7 @@ t_matrix matrixFromAdjacency(tlist_adjacence *graphe) {
 t_matrix subMatrix(t_matrix matrix, t_partition part, int compo_index) {
     if (compo_index < 0 || compo_index >= part.count) {
         fprintf(stderr, "subMatrix: ERROR\n");
-        exit(EXIT_FAILURE);
+        return createZeroMatrix(0, 0);
     }
     t_classe *cl = &part.classes[compo_index];
     int m = cl->nbre_som;
@@ -135,7 +135,7 @@ void computeStationaryByIteration(const t_matrix subM, double *stationary_out, i
     int n = subM.rows;
     double *v_curr = (double*) malloc(n * sizeof(double));
     double *v_next = (double*) malloc(n * sizeof(double));
-    if (!v_curr || !v_next) { exit(EXIT_FAILURE); }
+    if (!v_curr || !v_next) { return; }
 
     for (int i = 0; i < n; i++) v_curr[i] = 1.0 / n;
 
