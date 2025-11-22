@@ -16,6 +16,7 @@ typedef struct s_adjacente{
     int taille;
 }tlist_adjacence;
 
+static char *getID(int i);
 t_cell * createCell(int top, float prob);
 t_list createEmpty();
 void add_cell(t_list * list, int top, float prob);

@@ -28,8 +28,18 @@ typedef struct {
     int top;
     int capacity;
 } Stack;
+///recenser liens///
+typedef struct s_link {
+    int start;
+    int end;
+} t_link;
 
-void removeTransitiveLinks(t_link_array *p_link_array);
+typedef struct s_alink {
+    t_link link[100];
+    int nb_link;
+} t_alink;
+
+void removetransitiveLinks(t_alink *p_link_array);
 void initClasse(t_classe *c, const char *nom);
 void addInClasse(t_classe *c, int idSommet);
 void initPartition(t_partition *p);
@@ -50,18 +60,8 @@ void parcours(
     int *index_counter
 );
 t_partition tarjan(tlist_adjacence *graphe);
-
-///recenser liens///
-typedef struct s_link {
-    int start;
-    int end;
-} t_link;
-
-typedef struct s_alink {
-    t_link link[100];
-    int nb_link;
-} t_alink;
-
+int* sommetVersClasse(t_partition *partition, int n);
+void creerLiensEntreClasses(tlist_adjacence *graphe, t_partition *partition, t_alink *liens);
 void Caracteristiquesgraphe (t_partition *partition, t_alink *liens);
 /**
  * @brief Creates a link array from the given partition and graph.

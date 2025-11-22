@@ -124,26 +124,26 @@ void verifierGrapheMarkov(tlist_adjacence *graphe) {
     int estMarkov = 1;
 
     for (int i = 0; i < graphe->taille; i++) {
-        float somme = 0.0;
-        t_cell *cur= graphe->list_a[i].head;
+        float somme = 0.0f;
+        t_cell *cur = graphe->list_a[i].head;
 
-        // addition de toutes les probabilités sortantes
         while (cur != NULL) {
             somme += cur->prob;
             cur = cur->next;
         }
 
-        // vérification
         if (somme < 0.99f || somme > 1.01f) {
             estMarkov = 0;
+            printf("La somme des probabilites du sommet %d est %.2f\n", i+1, somme);
         }
     }
 
     if (estMarkov)
-        printf("Le graphe est un graphe de Markov.\n");
+        printf("Le graphe est un graphe de Markov\n");
     else
-        printf("Le graphe n'est PAS un graphe de Markov.\n");
+        printf("Le graphe n'est PAS un graphe de Markov\n");
 }
+
 
 void exportMermaid(tlist_adjacence *graph, const char *filename) {
     FILE *file = fopen(filename, "wt");
