@@ -1,77 +1,130 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <math.h>
+#include <locale.h>
 #include "utils.h"
-#include "hasse.h"   // selon ton organisation réelle
-#include "matrix.h"  // si tu l'as mis dans un fichier séparé
+#include "hasse.h"
+#include "matrix.h"
 
-int main(int argc, char *argv[]) {
+// ==============================
+// Partie 3 : traitement matrice
+// ==============================
+void partie3_matrice_stationnaire() {
+    printf("\n=== Partie 3 : Matrice stationnaire (donnee integree) ===\n");
+    int n = 4;
+    t_matrix M = createEmptyMatrix(n);
+    M.data[0][0] = 0.5;  M.data[0][1] = 0.3;  M.data[0][2] = 0.1;  M.data[0][3] = 0.1;
+    M.data[1][0] = 0.2;  M.data[1][1] = 0.5;  M.data[1][2] = 0.2;  M.data[1][3] = 0.1;
+    M.data[2][0] = 0.1;  M.data[2][1] = 0.3;  M.data[2][2] = 0.5;  M.data[2][3] = 0.1;
+    M.data[3][0] = 0.1;  M.data[3][1] = 0.2;  M.data[3][2] = 0.2;  M.data[3][3] = 0.5;
 
-    if (argc < 2) {
-        printf("Usage: %s fichier_graphe.txt\n", argv[0]);
-        return 1;
-    }
-
-    const char *filename = argv[1];
-    printf("=== Chargement du graphe : %s ===\n", filename);
-
-    // 1) Lire le graphe
-    tlist_adjacence *graphe = readGraph(filename);
-
-    printf("\n--- Affichage de la liste d'adjacence ---\n");
-    displayListeAdjacence(graphe);
-
-    // 2) Vérifier que c'est un graphe de Markov
-    printf("\n--- Vérification Markov ---\n");
-    verifierGrapheMarkov(graphe);
-
-    // 3) Tarjan : produire les composantes fortement connexes
-    printf("\n--- Tarjan (composantes fortement connexes) ---\n");
-    t_partition part = tarjan(graphe);
-
-    printf("Nombre de classes trouvées : %d\n", part.count);
-    for (int i = 0; i < part.count; i++) {
-        printf("Classe %d : ", i);
-        for (int j = 0; j < part.classes[i].nbre_som; j++) {
-            printf("%d ", part.classes[i].vertices[j] + 1);
-        }
+    printf("Matrice M :\n");
+    for(int i=0;i<M.rows;i++){
+        for(int j=0;j<M.cols;j++)
+            printf("%8.3f ", M.data[i][j]);
         printf("\n");
     }
 
-    // 4) Construction des liens Hasse
-    printf("\n--- Construction des liens Hasse ---\n");
-    t_alink liens;
-    Caracteristiquesgraphe(&part, &liens);
+    t_matrix Mprev = createEmptyMatrix(n);
+    t_matrix Mcurr = createEmptyMatrix(n);
+    copyMatrix(Mprev, M);
+    double diff;
+    int k = 1;
 
-    printf("Liens Hasse trouvés : %d\n", liens.nb_link);
-    for (int i = 0; i < liens.nb_link; i++) {
-        printf("%d -> %d\n", liens.link[i].start + 1, liens.link[i].end + 1);
+    do {
+        multiplyMatrices(Mprev, M, Mcurr);
+        diff = diffMatrices(Mprev, Mcurr);
+        printf("\nDifference M^%d et M^%d = %.6f\n", k, k+1, diff);
+        copyMatrix(Mprev, Mcurr);
+        k++;
+    } while(diff >= 0.01 && k < 1000);
+
+    printf("\n--- Matrice stationnaire ---\n");
+    for(int i=0;i<Mcurr.rows;i++){
+        for(int j=0;j<Mcurr.cols;j++)
+            printf("%8.6f ", Mcurr.data[i][j]);
+        printf("\n");
     }
 
-    // 5) Suppression des liens transitifs
-    printf("\n--- Suppression des liens transitifs ---\n");
+    if(diff < 0.01)
+        printf("Matrice a atteint l'etat stationnaire.\n");
+    else
+        printf("Matrice n'a pas atteint l'etat stationnaire apres %d multiplications.\n", k);
+
+    freeMatrix(&M);
+    freeMatrix(&Mprev);
+    freeMatrix(&Mcurr);
+
+}
+
+// ==============================
+// Main
+// ==============================
+int main(void) {
+    system("chcp 65001 > nul");
+    setlocale(LC_ALL, "");
+    setlocale(LC_NUMERIC, "C");
+
+// ==============================
+// Partie 1 : graphe manuel
+// ==============================
+    printf("\n=== Partie 1 : Graphe manuel ===\n");
+    tlist_adjacence *adj = creerListeAdjacence(4);
+    add_cell(&adj->list_a[0], 1, 0.95f);
+    add_cell(&adj->list_a[0], 2, 0.04f);
+    add_cell(&adj->list_a[0], 3, 0.01f);
+    add_cell(&adj->list_a[1], 2, 0.90f);
+    add_cell(&adj->list_a[1], 3, 0.05f);
+    add_cell(&adj->list_a[1], 4, 0.05f);
+    add_cell(&adj->list_a[2], 3, 0.80f);
+    add_cell(&adj->list_a[2], 4, 0.20f);
+    add_cell(&adj->list_a[3], 1, 1.00f);
+
+    printf("\n--- Affichage du graphe manuel ---\n");
+    displayListeAdjacence(adj);
+    verifierGrapheMarkov(adj);
+    exportMermaid(adj, "graphe_manuel_mermaid.txt");
+
+// ==============================
+// Partie 2 : graphe intégré (remplace lecture fichier)
+// ==============================
+    printf("\n=== Partie 2 : Graphe integre + Hasse ===\n");
+    tlist_adjacence *g = creerListeAdjacence(4);  // 4 sommets exemple
+    add_cell(&g->list_a[0], 1, 1.0f);
+    add_cell(&g->list_a[1], 2, 1.0f);
+    add_cell(&g->list_a[2], 3, 1.0f);
+    add_cell(&g->list_a[3], 0, 1.0f); // boucle exemple
+
+    t_partition partition = tarjan(g);
+
+    printf("\n=== Les classes ===\n");
+    for(int i=0;i<partition.count;i++){
+        printf("%s : {", partition.classes[i].name);
+        for(int j=0;j<partition.classes[i].nbre_som;j++){
+            printf("%d", partition.classes[i].vertices[j]);
+            if(j<partition.classes[i].nbre_som-1) printf(",");
+        }
+        printf("}\n");
+    }
+
+    int *classOf = sommetVersClasse(&partition, g->taille);
+    t_alink liens;
+    liens.nb_link = 0;
+    creerLiensEntreClasses(g, &partition, &liens);
     removetransitiveLinks(&liens);
 
-    printf("Liens Hasse (sans transitifs) : %d\n", liens.nb_link);
-    for (int i = 0; i < liens.nb_link; i++) {
-        printf("%d -> %d\n", liens.link[i].start + 1, liens.link[i].end + 1);
-    }
+    printf("\nLiens simplifies (Hasse) :\n");
+    for(int k=0;k<liens.nb_link;k++)
+        printf("C%d -> C%d\n", liens.link[k].start+1, liens.link[k].end+1);
 
-    // 6) Export Mermaid
-    printf("\n--- Export Mermaid ---\n");
+    Caracteristiquesgraphe(&partition, &liens);
+    free(classOf);
 
-    // export graphe
-    char out_graph[256];
-    sprintf(out_graph, "%s_graph.mmd", filename);
-    exportMermaid(graphe, out_graph);
-    printf("→ Fichier Mermaid du graphe généré : %s\n", out_graph);
-
-    // export Hasse
-    char out_hasse[256];
-    sprintf(out_hasse, "%s_hasse.mmd", filename);
-    exportHasse(&part, &liens, out_hasse);
-    printf("→ Fichier Mermaid du Hasse généré : %s\n", out_hasse);
-
+// ==============================
+// Partie 3 : matrice stationnaire intégrée
+// ==============================
+    partie3_matrice_stationnaire();
     printf("\n=== FIN ===\n");
-
     return 0;
+
 }

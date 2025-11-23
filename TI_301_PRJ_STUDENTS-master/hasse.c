@@ -2,7 +2,7 @@
 #include <malloc.h>
 #include "hasse.h"
 #include <string.h>
-#include<utils.h>
+#include "utils.h"
 
 
 void removetransitiveLinks(t_alink *p_link_array)

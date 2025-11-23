@@ -3,8 +3,6 @@
 #include <string.h>
 #include <math.h>
 
-#define MAX(a,b) ((a) > (b) ? (a) : (b))
-
 t_matrix createEmptyMatrix(int n) {
     return createZeroMatrix(n, n);
 }
