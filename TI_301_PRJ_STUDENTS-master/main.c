@@ -1,6 +1,118 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <math.h>
+#include "utils.h"
+#include "hasse.h"
+#include "matrix.h"
+#include <locale.h>
+
+int main_partie3();
+int main(void) {
+    /* ----- réglages régionaux / console ----- */
+    printf("\n=== Partie 1 ===\n");
+    system("chcp 65001 > nul");
+    setlocale(LC_ALL, "");
+    setlocale(LC_NUMERIC, "C");
+
+    /* ==================================================
+       PARTIE 1 : création manuelle du graphe
+       ================================================== */
+
+    printf("=== ETAPE 1 : Creation manuelle du graphe ===\n");
+
+    tlist_adjacence *adj = creerListeAdjacence(4);
+    if (!adj) {
+        fprintf(stderr, "Erreur : impossible de creer la liste d'adjacence\n");
+        return 1;
+    }
+
+    add_cell(&adj->list_a[0], 1, 0.95f);
+    add_cell(&adj->list_a[0], 2, 0.04f);
+    add_cell(&adj->list_a[0], 3, 0.01f);
+
+    add_cell(&adj->list_a[1], 2, 0.90f);
+    add_cell(&adj->list_a[1], 3, 0.05f);
+    add_cell(&adj->list_a[1], 4, 0.05f);
+
+    add_cell(&adj->list_a[2], 3, 0.80f);
+    add_cell(&adj->list_a[2], 4, 0.20f);
+
+    add_cell(&adj->list_a[3], 1, 1.00f);
+
+    printf("\n--- Affichage du graphe cree manuellement ---\n");
+    displayListeAdjacence(adj);
+
+    printf("\n--- Verification du graphe manuel ---\n");
+    verifierGrapheMarkov(adj);
+
+    printf("\n--- Generation du fichier Mermaid pour le graphe manuel ---\n");
+    exportMermaid(adj, "graphe_manuel_mermaid.txt");
+
+
+    /* ==================================================
+       PARTIE 2 : lecture fichier + Tarjan + Hasse
+       ================================================== */
+
+    printf("\n=== Partie 2 ===\n");
+
+    tlist_adjacence *g = readGraph("data/exemple_valid_step3.txt");
+    if (!g) {
+        fprintf(stderr, "Erreur : impossible de lire le graphe depuis data/exemple_valid_step3.txt\n");
+        return 1;
+    }
+
+    t_partition partition = tarjan(g);
+
+    printf("\n=== Les Classes ===\n");
+    for (int i = 0; i < partition.count; i++) {
+        printf("%s : {", partition.classes[i].name);
+        for (int j = 0; j < partition.classes[i].nbre_som; j++) {
+            printf("%d", partition.classes[i].vertices[j]);
+            if (j < partition.classes[i].nbre_som - 1) printf(",");
+        }
+        printf("}\n");
+    }
+
+    int *classOf = sommetVersClasse(&partition, g->taille);
+    if (!classOf) {
+        fprintf(stderr, "Erreur : sommetVersClasse a echoue\n");
+        return 1;
+    }
+
+    t_alink liens;
+    liens.nb_link = 0;
+    creerLiensEntreClasses(g, &partition, &liens);
+
+    printf("\n=== Liens entre classes ===\n");
+    for (int k = 0; k < liens.nb_link; k++) {
+        printf("C%d -> C%d\n", liens.link[k].start + 1,
+                               liens.link[k].end + 1);
+    }
+
+    removetransitiveLinks(&liens);
+
+    printf("\nLiens simplifiés (Hasse) :\n");
+    for (int k = 0; k < liens.nb_link; k++) {
+        printf("C%d -> C%d\n", liens.link[k].start + 1,
+                               liens.link[k].end + 1);
+    }
+
+    printf("\n=== Caractéristiques du graphe ===\n");
+    Caracteristiquesgraphe(&partition, &liens);
+
+    free(classOf);
+
+    printf("\n=== FIN PARTIE 1 + PARTIE 2 ===\n");
+
+    /* ==================================================
+       APPEL DE LA PARTIE 3 (inchangée)
+       ================================================== */
+    printf("\n=== Lancement de la Partie 3 ===\n");
+    main_partie3();   // Appel du 2e main transformé
+
+    return 0;
+}
+
 
 /*
    Test PARTIE 3 SANS AUCUNE FONCTION
@@ -38,7 +150,7 @@ double diff(double *v, double *u) {
     return s;
 }
 
-int main() {
+int main_partie3() {
 
     printf("=== TEST PARTIE 3 (version indépendante) ===\n\n");
 
@@ -145,4 +257,5 @@ int main() {
 
     printf("=== FIN TEST ===\n");
     return 0;
+
 }
