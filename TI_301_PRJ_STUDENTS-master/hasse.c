@@ -330,3 +330,57 @@ void Caracteristiquesgraphe (t_partition *partition, t_alink *liens) {
         printf("Nombre d'etats absorbants : %d\n", nombre_absorbants);
     }
 }
+
+//export_hasse
+static char *getClasseName(t_classe *c)
+{
+    return (char*) c->name;
+}
+
+void exportHasse(t_partition *partition, t_alink *liens, const char *filename)
+{
+    FILE *file = fopen(filename, "wt");
+    if (!file) {
+        perror("exportHasse: unable to create file");
+        exit(EXIT_FAILURE);
+    }
+
+    fprintf(file,
+        "---\n"
+        "config:\n"
+        "  layout: elk\n"
+        "  theme: neo\n"
+        "  look: neo\n"
+        "---\n"
+        "flowchart TB\n\n"
+    );
+
+    // --- Écriture des noeuds (classes) ---
+    for (int i = 0; i < partition->count; i++) {
+        t_classe *c = &partition->classes[i];
+
+        fprintf(file, "%s([\"", c->name);
+
+        for (int s = 0; s < c->nbre_som; s++) {
+            fprintf(file, "%d", c->vertices[s] + 1);
+            if (s < c->nbre_som - 1)
+                fprintf(file, ",");
+        }
+
+        fprintf(file, "\"])\n");
+    }
+
+    fprintf(file, "\n");
+
+    // --- Écriture des liens ---
+    for (int i = 0; i < liens->nb_link; i++) {
+        int A = liens->link[i].start;
+        int B = liens->link[i].end;
+
+        fprintf(file, "%s --> %s\n",
+                partition->classes[A].name,
+                partition->classes[B].name);
+    }
+
+    fclose(file);
+}

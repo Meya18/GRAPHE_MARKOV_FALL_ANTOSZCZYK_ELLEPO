@@ -63,6 +63,8 @@ t_partition tarjan(tlist_adjacence *graphe);
 int* sommetVersClasse(t_partition *partition, int n);
 void creerLiensEntreClasses(tlist_adjacence *graphe, t_partition *partition, t_alink *liens);
 void Caracteristiquesgraphe (t_partition *partition, t_alink *liens);
+static char *getClasseName(t_classe *c);
+void exportHasse(t_partition *partition, t_alink *liens, const char *filename);
 /**
  * @brief Creates a link array from the given partition and graph.
  *
