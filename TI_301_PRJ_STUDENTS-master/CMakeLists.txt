@@ -10,5 +10,7 @@ add_executable(TI_301_PRJ_STUDENTS_master
         utils.c
         utils.h
         matrix.h
-        matrix.c)
+        matrix.c
+        exemple1.txt)
+
 

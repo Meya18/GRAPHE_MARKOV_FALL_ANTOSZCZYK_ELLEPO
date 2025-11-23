@@ -87,11 +87,21 @@ int main(void) {
 // Partie 2 : graphe intégré (remplace lecture fichier)
 // ==============================
     printf("\n=== Partie 2 : Graphe integre + Hasse ===\n");
-    tlist_adjacence *g = creerListeAdjacence(4);  // 4 sommets exemple
+    /*tlist_adjacence *g = readGraph("exemple1.txt");  // 1 ligne suffit si fonction existante
+    if(!g) {
+        printf("Lecture fichier échouée, utilisation du graphe intégré par défaut.\n");
+        g = creerListeAdjacence(4);  // graphe fallback
+        add_cell(&g->list_a[0], 1, 1.0f);
+        add_cell(&g->list_a[1], 2, 1.0f);
+        add_cell(&g->list_a[2], 3, 1.0f);
+        add_cell(&g->list_a[3], 0, 1.0f);
+    } exemple en lisant directement le graphe avec readgraph() */
+    tlist_adjacence *g = creerListeAdjacence(4);  // 4 sommets exemple en dur
     add_cell(&g->list_a[0], 1, 1.0f);
     add_cell(&g->list_a[1], 2, 1.0f);
     add_cell(&g->list_a[2], 3, 1.0f);
     add_cell(&g->list_a[3], 0, 1.0f); // boucle exemple
+
 
     t_partition partition = tarjan(g);
 
@@ -126,3 +136,4 @@ int main(void) {
     return 0;
 
 }
+
