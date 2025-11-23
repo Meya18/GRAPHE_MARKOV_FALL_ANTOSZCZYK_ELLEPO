@@ -57,9 +57,7 @@ void partie3_matrice_stationnaire() {
 
 }
 
-// ==============================
 // Main
-// ==============================
 int main(void) {
     system("chcp 65001 > nul");
     setlocale(LC_ALL, "");
